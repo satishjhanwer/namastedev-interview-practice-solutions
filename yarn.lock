@@ -1666,6 +1666,37 @@ __metadata:
   languageName: node
   linkType: hard
 
+"frontend-interview-practice@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "frontend-interview-practice@workspace:."
+  dependencies:
+    "@emotion/react": "npm:^11.14.0"
+    "@emotion/styled": "npm:^11.14.1"
+    "@eslint/js": "npm:^10.0.1"
+    "@mui/icons-material": "npm:^9.6.0"
+    "@mui/material": "npm:^9.6.0"
+    "@types/node": "npm:^26.6.12"
+    "@types/react": "npm:^19.3.4"
+    "@types/react-dom": "npm:^19.3.0"
+    "@vitejs/plugin-react": "npm:^6.4.0"
+    baseline-browser-mapping: "npm:^2.11.46"
+    eslint: "npm:^10.17.0"
+    eslint-config-prettier: "npm:^10.2.0"
+    eslint-plugin-react-hooks: "npm:^7.1.1"
+    eslint-plugin-react-refresh: "npm:^0.5.8"
+    globals: "npm:^17.15.1"
+    marked: "npm:^18.4.4"
+    prettier: "npm:^3.10.3"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    react-icons: "npm:^5.7.0"
+    react-router-dom: "npm:^7.18.8"
+    typescript: "npm:^6.0.3"
+    typescript-eslint: "npm:^8.77.0"
+    vite: "npm:^8.4.5"
+  languageName: unknown
+  linkType: soft
+
 "fsevents@npm:~2.3.3":
   version: 2.3.3
   resolution: "fsevents@npm:2.3.3"
@@ -2102,37 +2133,6 @@ __metadata:
   checksum: 10c0/d924b57e7312b3b63ad21fc5b3dc0af5e78d61a1fc7cfb5457edaf26326bf62be5307cc87ffb6862ef1c2b33b0233cdb5d4f01c4c958cc0d660948b65a287a48
   languageName: node
   linkType: hard
-
-"namastedev-practice-container@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "namastedev-practice-container@workspace:."
-  dependencies:
-    "@emotion/react": "npm:^11.14.0"
-    "@emotion/styled": "npm:^11.14.1"
-    "@eslint/js": "npm:^10.0.1"
-    "@mui/icons-material": "npm:^9.6.0"
-    "@mui/material": "npm:^9.6.0"
-    "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.3.4"
-    "@types/react-dom": "npm:^19.3.0"
-    "@vitejs/plugin-react": "npm:^6.4.0"
-    baseline-browser-mapping: "npm:^2.11.46"
-    eslint: "npm:^10.17.0"
-    eslint-config-prettier: "npm:^10.2.0"
-    eslint-plugin-react-hooks: "npm:^7.1.1"
-    eslint-plugin-react-refresh: "npm:^0.5.8"
-    globals: "npm:^17.15.1"
-    marked: "npm:^18.4.4"
-    prettier: "npm:^3.10.3"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    react-icons: "npm:^5.7.0"
-    react-router-dom: "npm:^7.18.8"
-    typescript: "npm:^6.0.3"
-    typescript-eslint: "npm:^8.77.0"
-    vite: "npm:^8.4.5"
-  languageName: unknown
-  linkType: soft
 
 "nanoid@npm:^3.3.20":
   version: 3.3.20

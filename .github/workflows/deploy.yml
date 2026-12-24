@@ -50,7 +50,7 @@ jobs:
 
       - name: Build
         env:
-          BASE_PATH: /namastedev-interview-practice-solutions/
+          BASE_PATH: ./
         run: yarn build
 
       - name: Upload artifact

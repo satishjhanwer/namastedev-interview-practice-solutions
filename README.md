@@ -1,6 +1,8 @@
-# namastedev-interview-practice-solutions
+# Frontend Interview Practice Solutions
 
-A collection of small React + TypeScript UI solutions and interview-practice components built with Vite.
+A collection of small React + TypeScript UI solutions and interview-practice components built with Vite. Unofficial solutions to problems from [namastedev.com](https://namastedev.com/practice); not affiliated with or endorsed by NamasteDev.
+
+Live site: <https://practice.satishjhanwer.dev/>
 
 ## Contents
 
