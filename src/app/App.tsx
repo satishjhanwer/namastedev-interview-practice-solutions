@@ -17,7 +17,7 @@ export default function App() {
             component={RouterLink}
             to="/"
           >
-            NamasteDev Interview Practice Solutions
+            Frontend Interview Practice Solutions
           </Typography>
           <Stack direction="row" spacing={1}>
             <Button

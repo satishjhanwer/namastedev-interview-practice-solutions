@@ -58,7 +58,7 @@ Adding a new solution folder with these four files is enough for it to appear in
 
 ### Deployment
 
-GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) builds with Yarn 4 (via Corepack) and deploys `dist/` to GitHub Pages on every push to `main`, using `BASE_PATH=/namastedev-interview-practice-solutions/` for the Vite `base` config.
+GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) builds with Yarn 4 (via Corepack) and deploys `dist/` to GitHub Pages on every push to `main`, using `BASE_PATH=./` for the Vite `base` config so the same build works from a subdirectory or a domain root (safe because routing is hash-based).
 
 ## Conventions for solution folders
 

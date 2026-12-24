@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://practice.satishjhanwer.dev/sitemap.xml
