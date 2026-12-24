@@ -11,11 +11,10 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "strict": true,
-    "baseUrl": "src",
     "paths": {
-      "@app/*": ["app/*"],
-      "@shared/*": ["shared/*"],
-      "@solutions/*": ["solutions/*"]
+      "@app/*": ["./src/app/*"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@solutions/*": ["./src/solutions/*"]
     }
   },
   "include": ["src", "scripts", "vite.config.ts"]

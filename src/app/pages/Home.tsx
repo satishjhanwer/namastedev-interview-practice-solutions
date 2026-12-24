@@ -1,6 +1,6 @@
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Card, CardActionArea, CardContent, Chip, Fab, Grid, Stack, TextField, Typography, Box, InputAdornment } from '@mui/material';
+import { Card, CardContent, Chip, Fab, Grid, Link, Stack, TextField, Typography, Box, InputAdornment } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { getAllSolutions } from '../registry';
@@ -38,12 +38,11 @@ export default function Home() {
   }, [q, setParams]);
 
   const filtered = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) {
-      return items;
-    }
-
-    return items.filter((it) => [it.title, it.slug, ...(it.meta?.tags ?? [])].join(' ').toLowerCase().includes(s));
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return items.filter((it) => {
+      const text = [it.title, it.slug, it.meta?.difficulty, it.meta?.status, ...(it.meta?.tags ?? [])].join(' ').toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
   }, [items, q]);
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -88,14 +87,15 @@ export default function Home() {
     if (!filtered.length) {
       return;
     }
-    e.preventDefault();
     if (e.key === 'ArrowDown') {
+      e.preventDefault();
       const next = Math.min(selectedIndex + 1, filtered.length - 1);
       setSelected(next);
       if (next >= visibleCount) {
         setVisibleCount((v) => Math.min(filtered.length, v + PAGE_SIZE));
       }
     } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
       setSelected(Math.max(selectedIndex - 1, 0));
     } else if (e.key === 'Enter') {
       nav(`/s/${filtered[selectedIndex].slug}`);
@@ -130,6 +130,7 @@ export default function Home() {
         onKeyDown={onKeyDown}
         helperText="Use ↑/↓ to select, Enter to open. Click any chip to filter."
         slotProps={{
+          htmlInput: { 'aria-label': 'Search solutions' },
           input: {
             startAdornment: (
               <InputAdornment position="start">
@@ -159,67 +160,61 @@ export default function Home() {
                 sx={{
                   flexGrow: 1,
                   display: 'flex',
+                  position: 'relative',
                   flexDirection: 'column',
                   boxShadow: idx === selectedIndex ? '0 0 0 3px rgba(11,95,255,.35)' : undefined,
+                  '&:hover': { bgcolor: 'action.hover' },
                 }}
               >
-                <CardActionArea
-                  to={`/s/${it.slug}`}
-                  component={RouterLink}
-                  nativeButton={false}
-                  sx={{ height: '100%', display: 'flex', alignItems: 'stretch' }}
+                <CardContent
+                  sx={{
+                    gap: 1,
+                    width: '100%',
+                    height: '100%',
+                    display: 'grid',
+                    minHeight: { md: 190 },
+                    gridTemplateRows: { xs: 'auto auto auto auto', md: 'auto auto 1fr auto' },
+                  }}
                 >
-                  <CardContent
-                    sx={{
-                      gap: 1,
-                      width: '100%',
-                      display: 'grid',
-                      minHeight: { md: 190 },
-                      gridTemplateRows: { xs: 'auto auto auto auto', md: 'auto auto 1fr auto' },
-                    }}
-                  >
-                    <Typography variant="h6">{it.title}</Typography>
+                  <Typography variant="h6" component="h2">
+                    {/* The ::after covers the card, so all of it is clickable without nesting the chips inside the link. */}
+                    <Link
+                      component={RouterLink}
+                      to={`/s/${it.slug}`}
+                      color="inherit"
+                      underline="none"
+                      sx={{
+                        '&::after': { content: '""', position: 'absolute', inset: 0, borderRadius: '16px' },
+                        '&:focus-visible': { outline: 'none' },
+                        '&:focus-visible::after': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: '-3px' },
+                      }}
+                    >
+                      {it.title}
+                    </Link>
+                  </Typography>
 
-                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                      {it.meta?.difficulty && (
-                        <Chip
-                          color={chipColor(it.meta.difficulty)}
-                          label={it.meta.difficulty}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onChipClick(it.meta!.difficulty);
-                          }}
-                        />
-                      )}
-                      {it.meta?.status && (
-                        <Chip
-                          color={chipColor(it.meta.status)}
-                          label={it.meta.status}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onChipClick(it.meta!.status);
-                          }}
-                        />
-                      )}
-                      {(it.meta?.tags ?? []).slice(0, 6).map((t) => (
-                        <Chip
-                          key={t}
-                          label={t}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onChipClick(t);
-                          }}
-                        />
-                      ))}
-                    </Stack>
+                  <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', '& .MuiChip-root': { zIndex: 1 } }}>
+                    {it.meta?.difficulty && (
+                      <Chip
+                        color={chipColor(it.meta.difficulty)}
+                        label={it.meta.difficulty}
+                        onClick={() => onChipClick(it.meta!.difficulty)}
+                      />
+                    )}
+                    {it.meta?.status && (
+                      <Chip color={chipColor(it.meta.status)} label={it.meta.status} onClick={() => onChipClick(it.meta!.status)} />
+                    )}
+                    {(it.meta?.tags ?? []).slice(0, 6).map((t) => (
+                      <Chip key={t} label={t} onClick={() => onChipClick(t)} />
+                    ))}
+                  </Stack>
 
-                    <Typography color="text.secondary">{it.meta?.description ?? ''}</Typography>
+                  <Typography color="text.secondary">{it.meta?.description ?? ''}</Typography>
 
-                    <Typography variant="caption" color="text.secondary">
-                      <b>Slug:</b> {it.slug}
-                    </Typography>
-                  </CardContent>
-                </CardActionArea>
+                  <Typography variant="caption" color="text.secondary">
+                    <b>Slug:</b> {it.slug}
+                  </Typography>
+                </CardContent>
               </Card>
             </Grid>
           ))}

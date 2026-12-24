@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Paper, Stack, Tab, Tabs, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
@@ -15,6 +15,15 @@ export default function SolutionPage() {
   // getLazyComponent caches the lazy component on the registry entry itself, so this
   // stays referentially stable across renders despite being resolved via a function call.
   const Comp = useMemo(() => (entry ? getLazyComponent(entry) : null), [entry]);
+
+  useEffect(() => {
+    if (!entry) return;
+    const siteTitle = document.title;
+    document.title = `${entry.title} | ${siteTitle}`;
+    return () => {
+      document.title = siteTitle;
+    };
+  }, [entry]);
 
   if (!entry) {
     return (
@@ -35,7 +44,7 @@ export default function SolutionPage() {
   return (
     <Paper sx={{ p: 2 }}>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography variant="h5" component="h5" sx={{ fontWeight: 700 }}>
+        <Typography variant="h5" component="h2" sx={{ fontWeight: 700 }}>
           {entry.title}
         </Typography>
         <Stack direction="row" spacing={1}>

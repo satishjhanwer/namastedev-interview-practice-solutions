@@ -10,14 +10,10 @@ export default function App() {
     <>
       <AppBar position="static" color="transparent" elevation={0}>
         <Toolbar sx={{ py: 1 }}>
-          <Typography
-            variant="h4"
-            component="h1"
-            sx={{ flexGrow: 1, fontWeight: 800, color: 'text.primary' }}
-            component={RouterLink}
-            to="/"
-          >
-            Frontend Interview Practice Solutions
+          <Typography variant="h4" component="h1" sx={{ flexGrow: 1, fontWeight: 800, color: 'text.primary' }}>
+            <Box component={RouterLink} to="/" sx={{ color: 'inherit' }}>
+              Frontend Interview Practice Solutions
+            </Box>
           </Typography>
           <Stack direction="row" spacing={1}>
             <Button

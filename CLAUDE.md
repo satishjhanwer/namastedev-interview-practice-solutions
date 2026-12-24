@@ -12,7 +12,7 @@ Package manager is Yarn 4 (`packageManager: yarn@4.18.0` in package.json); npm w
 
 ```bash
 yarn dev              # start Vite dev server
-yarn build             # production build (tsc -b && vite build implicitly via vite build)
+yarn build             # production build (type-check with tsc, then vite build)
 yarn preview           # preview the production build
 yarn lint              # run ESLint
 yarn lint:fix          # run ESLint with --fix
@@ -79,4 +79,4 @@ Formatting is enforced via Prettier ([prettier.config.ts](prettier.config.ts)): 
 - `meta.ts`: flip `status` from `"WIP"` to `"Done"` once implemented, set `tags` to something like `["react", "component", "ui"]`, and write a one-sentence `description`.
 - `README.md`: replace the placeholder with `# Title`, a short `## Description`, and an `## Approach`/`## Trade-offs` section - 10-20 lines is typical, not exhaustive spec documentation.
 - `styles.css`: often pre-populated by the user before asking for the component - reuse the class names it already defines rather than inventing new ones.
-- Verify with `yarn build` (runs `tsc -b`, catches type errors fast). Do not install Playwright/Chromium or spin up a browser to visually check these small components unless the user explicitly asks for a screenshot/visual verification - it's a large download for low-stakes CSS/markup and the user typically checks visually themselves via `yarn dev`.
+- Verify with `yarn build` (runs `tsc` first, catches type errors fast). Do not install Playwright/Chromium or spin up a browser to visually check these small components unless the user explicitly asks for a screenshot/visual verification - it's a large download for low-stakes CSS/markup and the user typically checks visually themselves via `yarn dev`.
