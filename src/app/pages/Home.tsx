@@ -1,6 +1,20 @@
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Card, CardContent, Chip, Fab, Grid, Link, Stack, TextField, Typography, Box, InputAdornment } from '@mui/material';
+import {
+  Card,
+  CardContent,
+  Chip,
+  Fab,
+  FormControl,
+  FormHelperText,
+  Grid,
+  Link,
+  OutlinedInput,
+  Stack,
+  Typography,
+  Box,
+  InputAdornment,
+} from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { getAllSolutions } from '../registry';
@@ -121,26 +135,23 @@ export default function Home() {
 
   return (
     <Box>
-      <TextField
-        inputRef={inputRef}
-        fullWidth
-        placeholder="Search by title, slug, tag…"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        onKeyDown={onKeyDown}
-        helperText="Use ↑/↓ to select, Enter to open. Click any chip to filter."
-        slotProps={{
-          htmlInput: { 'aria-label': 'Search solutions' },
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ color: 'text.secondary' }} />
-              </InputAdornment>
-            ),
-          },
-        }}
-        sx={{ mb: 1.5 }}
-      />
+      {/* Not TextField: it also bundles Select, Menu and Modal, which nothing here uses. */}
+      <FormControl fullWidth size="small" sx={{ mb: 1.5 }}>
+        <OutlinedInput
+          inputRef={inputRef}
+          placeholder="Search by title, slug, tag…"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={onKeyDown}
+          inputProps={{ 'aria-label': 'Search solutions', 'aria-describedby': 'search-help' }}
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon sx={{ color: 'text.secondary' }} />
+            </InputAdornment>
+          }
+        />
+        <FormHelperText id="search-help">Use ↑/↓ to select, Enter to open. Click any chip to filter.</FormHelperText>
+      </FormControl>
 
       <p ref={liveRef} aria-live="polite" className="visually-hidden" />
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>

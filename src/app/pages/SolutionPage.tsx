@@ -8,9 +8,23 @@ import { findSolution, getLazyComponent } from '../registry';
 import PlaygroundShell from '../shared/PlaygroundShell';
 import ErrorBoundary from '../shared/ErrorBoundary';
 
+// Kept here rather than in the registry so this text stays out of the initial bundle.
+const readmeGlobs = import.meta.glob('../../solutions/*/README.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
+const cssGlobs = import.meta.glob('../../solutions/*/styles.css', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+
 export default function SolutionPage() {
   const { slug = '' } = useParams();
   const entry = findSolution(slug);
+  const readme = readmeGlobs[`../../solutions/${slug}/README.md`];
   const [tab, setTab] = useState<0 | 1>(0);
   // getLazyComponent caches the lazy component on the registry entry itself, so this
   // stays referentially stable across renders despite being resolved via a function call.
@@ -59,14 +73,14 @@ export default function SolutionPage() {
 
       <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mt: 1.5 }}>
         <Tab label="Render" />
-        <Tab label="Readme" disabled={!entry.readme} />
+        <Tab label="Readme" disabled={!readme} />
       </Tabs>
 
       {tab === 0 && Comp && (
         <Box sx={{ mt: 2 }}>
           <Suspense fallback={<div>Loading…</div>}>
             <ErrorBoundary>
-              <PlaygroundShell css={entry.css}>
+              <PlaygroundShell css={cssGlobs[`../../solutions/${slug}/styles.css`]}>
                 {/* Comp is memoized via the registry cache, not recreated per render - see getLazyComponent */}
                 {/* eslint-disable-next-line react-hooks/static-components */}
                 <Comp />
@@ -76,8 +90,8 @@ export default function SolutionPage() {
         </Box>
       )}
 
-      {tab === 1 && entry.readme && (
-        <Box sx={{ mt: 2, color: 'text.secondary' }} dangerouslySetInnerHTML={{ __html: marked.parse(entry.readme) as string }} />
+      {tab === 1 && readme && (
+        <Box sx={{ mt: 2, color: 'text.secondary' }} dangerouslySetInnerHTML={{ __html: marked.parse(readme) as string }} />
       )}
     </Paper>
   );

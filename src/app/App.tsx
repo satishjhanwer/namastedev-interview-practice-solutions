@@ -1,9 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Link as RouterLink } from 'react-router-dom';
 import { AppBar, Box, Button, Container, Toolbar, Typography, Stack } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import Home from './pages/Home';
-import SolutionPage from './pages/SolutionPage';
 import NotFound from './pages/NotFound';
+import ErrorBoundary from './shared/ErrorBoundary';
+
+const SolutionPage = lazy(() => import('./pages/SolutionPage'));
 
 export default function App() {
   return (
@@ -40,7 +43,16 @@ export default function App() {
         <Container maxWidth="lg">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/s/:slug" element={<SolutionPage />} />
+            <Route
+              path="/s/:slug"
+              element={
+                <ErrorBoundary>
+                  <Suspense fallback={<div>Loading…</div>}>
+                    <SolutionPage />
+                  </Suspense>
+                </ErrorBoundary>
+              }
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Container>

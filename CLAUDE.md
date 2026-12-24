@@ -30,7 +30,7 @@ Node version is pinned via `.nvmrc` to 24.
 
 ### Auto-discovered solution registry
 
-The core mechanism is [src/app/registry.ts](src/app/registry.ts), which uses `import.meta.glob` to auto-discover every folder under `src/solutions/*`:
+The core mechanism is [src/app/registry.ts](src/app/registry.ts), which uses `import.meta.glob` to auto-discover every folder under `src/solutions/*`. `README.md` and `styles.css` are globbed in [src/app/pages/SolutionPage.tsx](src/app/pages/SolutionPage.tsx) instead, which is itself lazy-loaded, to keep them out of the initial bundle:
 
 - `index.tsx` - lazy-loaded via `import.meta.glob('../solutions/*/index.tsx')` (not eager - code-split per solution).
 - `meta.ts` - eagerly imported, provides `SolutionMeta` (`title`, `difficulty`, `status`, `tags`, `description`).
