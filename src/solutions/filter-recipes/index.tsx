@@ -45,7 +45,7 @@ const RecipeFilterApp = (): JSX.Element => {
         </div>
       </header>
 
-      <main className="grid">
+      <div className="grid">
         {filtered.map((r) => (
           <article key={r.id} className="card">
             <img src={r.image} alt={r.name} className="thumb" loading="lazy" />
@@ -64,7 +64,7 @@ const RecipeFilterApp = (): JSX.Element => {
         ))}
 
         {filtered.length === 0 && <div className="empty">No recipes found for this rating.</div>}
-      </main>
+      </div>
     </div>
   );
 };
